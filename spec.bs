@@ -360,7 +360,7 @@ Each {{URLPattern}} has an <dfn for="URLPattern">associated URL pattern</dfn>, a
 </div>
 
 <div algorithm>
-  To <dfn for=URLPattern>initialize</dfn> a {{URLPattern}} given a {{URLPattern}} |this|, {{URLPatternInput}} |input|, string or null |baseURL|, and {{URLPatternOptions}} |options|:
+  To <dfn for=URLPattern>initialize</dfn> a {{URLPattern}} given |this| (a {{URLPattern}}), |input| (a {{URLPatternInput}}), |baseURL| (a string or null), and |options| (a {{URLPatternOptions}}):
 
   1. Set |this|'s [=URLPattern/associated URL pattern=] to the result of [=create=] given |input|, |baseURL|, and |options|.
 </div>
@@ -457,7 +457,7 @@ A <dfn>component</dfn> is a [=struct=] with the following [=struct/items=]:
 <h3 id=high-level-operations>High-level operations</h3>
 
 <div algorithm>
-  To <dfn export for="URL pattern">create</dfn> a [=URL pattern=] given a {{URLPatternInput}} |input|, string or null |baseURL|, and {{URLPatternOptions}} |options|:
+  To <dfn export for="URL pattern">create</dfn> a [=URL pattern=] given |input| (a {{URLPatternInput}}), |baseURL| (a string or null), and |options| (a {{URLPatternOptions}}):
 
   1. Let |init| be null.
   1. If |input| is a [=scalar value string=] then:
@@ -490,7 +490,7 @@ A <dfn>component</dfn> is a [=struct=] with the following [=struct/items=]:
 </div>
 
 <div algorithm>
-  To perform a <dfn export for="URL pattern">match</dfn> given a [=URL pattern=] |urlPattern|, a {{URLPatternInput}} or [=/URL=] |input|, and an optional string |baseURLString|:
+  To perform a <dfn export for="URL pattern">match</dfn> given |urlPattern| (a [=URL pattern=]), |input| (a {{URLPatternInput}} or a [=/URL=]), and an optional |baseURLString| (a string):
 
   1. Let |protocol| be the empty string.
   1. Let |username| be the empty string.
@@ -572,7 +572,7 @@ A <dfn>component</dfn> is a [=struct=] with the following [=struct/items=]:
 <h3 id=urlpattern-internals>Internals</h3>
 
 <div algorithm>
-  To <dfn>compile a component</dfn> given a string |input|, [=/encoding callback=] |encoding callback|, and [=/options=] |options|:
+  To <dfn>compile a component</dfn> given |input| (a string), |encoding callback| (an [=/encoding callback=]), and |options| (an [=/options=]):
 
   1. Let |part list| be the result of running [=parse a pattern string=] given |input|, |options|, and |encoding callback|.
   1. Let (|regular expression string|, |name list|) be the result of running [=generate a regular expression and name list=] given |part list| and |options|.
@@ -589,7 +589,7 @@ A <dfn>component</dfn> is a [=struct=] with the following [=struct/items=]:
 </div>
 
 <div algorithm>
-  To <dfn>create a component match result</dfn> given a [=component=] |component|, a string |input|, and an array representing the output of [$RegExpBuiltinExec$] |execResult|:
+  To <dfn>create a component match result</dfn> given |component| (a [=component=]), |input| (a string), and |execResult| (an array representing the output of [$RegExpBuiltinExec$]):
 
   1. Let |result| be a new {{URLPatternComponentResult}}.
   1. Set |result|["{{URLPatternComponentResult/input}}"] to |input|.
@@ -618,7 +618,7 @@ The <dfn>hostname options</dfn> is an [=options=] [=struct=] with [=options/deli
 The <dfn>pathname options</dfn> is an [=options=] [=struct=] with [=options/delimiter code point=] set "`/`" and [=options/prefix code point=] set to "`/`".
 
 <div algorithm>
-  To determine if a <dfn>protocol component matches a special scheme</dfn> given a [=component=] |protocol component|:
+  To determine if a <dfn>protocol component matches a special scheme</dfn> given |protocol component| (a [=component=]):
 
   1. Let |special scheme list| be a [=list=] populated with all of the [=special schemes=].
   1. [=list/For each=] |scheme| of |special scheme list|:
@@ -628,7 +628,7 @@ The <dfn>pathname options</dfn> is an [=options=] [=struct=] with [=options/deli
 </div>
 
 <div algorithm>
-  To determine if a <dfn>hostname pattern is an IPv6 address</dfn> given a [=/pattern string=] |input|:
+  To determine if a <dfn>hostname pattern is an IPv6 address</dfn> given |input| (a [=/pattern string=]):
 
   1. If |input|'s [=string/code point length=] is less than 2, then return false.
   1. Let |input code points| be |input| interpreted as a [=list=] of [=/code points=].
@@ -690,7 +690,7 @@ A [=constructor string parser=] has an associated <dfn export for="constructor s
 </div>
 
 <div algorithm>
-To <dfn>parse a constructor string</dfn> given a string |input|:
+To <dfn>parse a constructor string</dfn> given |input| (a string):
 
   1. Let |parser| be a new [=constructor string parser=] whose [=constructor string parser/input=] is |input| and [=constructor string parser/token list=] is the result of running [=tokenize=] given |input| and "<a for="tokenize policy">`lenient`</a>".
   1. [=While=] |parser|'s [=constructor string parser/token index=] is less than |parser|'s [=constructor string parser/token list=] [=list/size=]:
@@ -809,7 +809,7 @@ To <dfn>parse a constructor string</dfn> given a string |input|:
 </div>
 
 <div algorithm>
-To <dfn>change state</dfn> given a [=constructor string parser=] |parser|, a [=constructor string parser/state=] |new state|, and a number |skip|:
+To <dfn>change state</dfn> given |parser| (a [=constructor string parser=]), |new state| (a string), and |skip| (a number):
 
   1. If |parser|'s [=constructor string parser/state=] is not "<a for="constructor string parser/state">`init`</a>", not "<a for="constructor string parser/state">`authority`</a>", and not "<a for="constructor string parser/state">`done`</a>", then set |parser|'s [=constructor string parser/result=][|parser|'s [=constructor string parser/state=]] to the result of running [=make a component string=] given |parser|.
   1. If |parser|'s [=constructor string parser/state=] is not "<a for="constructor string parser/state">`init`</a>" and |new state| is not "<a for="constructor string parser/state">`done`</a>", then:
@@ -825,21 +825,21 @@ To <dfn>change state</dfn> given a [=constructor string parser=] |parser|, a [=c
 </div>
 
 <div algorithm>
-To <dfn>rewind</dfn> given a [=constructor string parser=] |parser|:
+To <dfn>rewind</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Set |parser|'s [=constructor string parser/token index=] to |parser|'s [=constructor string parser/component start=].
   1. Set |parser|'s [=constructor string parser/token increment=] to 0.
 </div>
 
 <div algorithm>
-To <dfn>rewind and set state</dfn> given a [=constructor string parser=] |parser| and a [=constructor string parser/state=] |state|:
+To <dfn>rewind and set state</dfn> given |parser| (a [=constructor string parser=]) and |state| (a string):
 
   1. Run [=rewind=] given |parser|.
   1. Set |parser|'s [=constructor string parser/state=] to |state|.
 </div>
 
 <div algorithm>
-To <dfn>get a safe token</dfn> given a [=constructor string parser=] |parser| and a number |index|:
+To <dfn>get a safe token</dfn> given |parser| (a [=constructor string parser=]) and |index| (a number):
 
   1. If |index| is less than |parser|'s [=constructor string parser/token list=]'s [=list/size=], then return |parser|'s [=constructor string parser/token list=][|index|].
   1. [=Assert=]: |parser|'s [=constructor string parser/token list=]'s [=list/size=] is greater than or equal to 1.
@@ -850,7 +850,7 @@ To <dfn>get a safe token</dfn> given a [=constructor string parser=] |parser| an
 </div>
 
 <div algorithm>
-To run <dfn>is a non-special pattern char</dfn> given a [=constructor string parser=] |parser|, a number |index|, and a string |value|:
+To run <dfn>is a non-special pattern char</dfn> given |parser| (a [=constructor string parser=]), |index| (a number), and |value| (a string):
 
   1. Let |token| be the result of running [=get a safe token=] given |parser| and |index|.
   1. If |token|'s [=token/value=] is not |value|, then return false.
@@ -865,13 +865,13 @@ To run <dfn>is a non-special pattern char</dfn> given a [=constructor string par
 </div>
 
 <div algorithm>
-To run <dfn>is a protocol suffix</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a protocol suffix</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`:`".
 </div>
 
 <div algorithm>
-To run <dfn>next is authority slashes</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>next is authority slashes</dfn> given |parser| (a [=constructor string parser=]):
 
   1. If the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=] + 1, and "`/`" is false, then return false.
   1. If the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=] + 2, and "`/`" is false, then return false.
@@ -879,31 +879,31 @@ To run <dfn>next is authority slashes</dfn> given a [=constructor string parser=
 </div>
 
 <div algorithm>
-To run <dfn>is an identity terminator</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is an identity terminator</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`@`".
 </div>
 
 <div algorithm>
-To run <dfn>is a password prefix</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a password prefix</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`:`".
 </div>
 
 <div algorithm>
-To run <dfn>is a port prefix</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a port prefix</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`:`".
 </div>
 
 <div algorithm>
-To run <dfn>is a pathname start</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a pathname start</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`/`".
 </div>
 
 <div algorithm>
-To run <dfn>is a search prefix</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a search prefix</dfn> given |parser| (a [=constructor string parser=]):
 
   1. If result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=] and "`?`" is true, then return true.
   1. If |parser|'s [=constructor string parser/token list=][|parser|'s [=constructor string parser/token index=]]'s [=token/value=] is not "`?`", then return false.
@@ -921,37 +921,37 @@ To run <dfn>is a search prefix</dfn> given a [=constructor string parser=] |pars
 </div>
 
 <div algorithm>
-To run <dfn>is a hash prefix</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a hash prefix</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=] and "`#`".
 </div>
 
 <div algorithm>
-To run <dfn>is a group open</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a group open</dfn> given |parser| (a [=constructor string parser=]):
   1. If |parser|'s [=constructor string parser/token list=][|parser|'s [=constructor string parser/token index=]]'s [=token/type=] is "<a for=token/type>`open`</a>", then return true.
   1. Otherwise return false.
 </div>
 
 <div algorithm>
-To run <dfn>is a group close</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is a group close</dfn> given |parser| (a [=constructor string parser=]):
   1. If |parser|'s [=constructor string parser/token list=][|parser|'s [=constructor string parser/token index=]]'s [=token/type=] is "<a for=token/type>`close`</a>", then return true.
   1. Otherwise return false.
 </div>
 
 <div algorithm>
-To run <dfn>is an IPv6 open</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is an IPv6 open</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`[`".
 </div>
 
 <div algorithm>
-To run <dfn>is an IPv6 close</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>is an IPv6 close</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Return the result of running [=is a non-special pattern char=] given |parser|, |parser|'s [=constructor string parser/token index=], and "`]`".
 </div>
 
 <div algorithm>
-To run <dfn>make a component string</dfn> given a [=constructor string parser=] |parser|:
+To run <dfn>make a component string</dfn> given |parser| (a [=constructor string parser=]):
 
   1. [=Assert=]: |parser|'s [=constructor string parser/token index=] is less than |parser|'s [=constructor string parser/token list=]'s [=list/size=].
   1. Let |token| be |parser|'s [=constructor string parser/token list=][|parser|'s [=constructor string parser/token index=]].
@@ -962,7 +962,7 @@ To run <dfn>make a component string</dfn> given a [=constructor string parser=] 
 </div>
 
 <div algorithm>
-To <dfn>compute protocol matches a special scheme flag</dfn> given a [=constructor string parser=] |parser|:
+To <dfn>compute protocol matches a special scheme flag</dfn> given |parser| (a [=constructor string parser=]):
 
   1. Let |protocol string| be the result of running [=make a component string=] given |parser|.
   1. Let |protocol component| be the result of [=compiling a component=] given |protocol string|, [=canonicalize a protocol=], and [=default options=].
@@ -1041,7 +1041,7 @@ A [=tokenizer=] has an associated <dfn for=tokenizer>next index</dfn>, a number,
 A [=tokenizer=] has an associated <dfn for=tokenizer>code point</dfn>, a Unicode code point, initially null.
 
 <div algorithm>
-  To <dfn>tokenize</dfn> a given string |input| and [=tokenize policy=] |policy|:
+  To <dfn>tokenize</dfn> given |input| (a string) and |policy| (a [=tokenize policy=]):
 
   1. Let |tokenizer| be a new [=tokenizer=].
   1. Set |tokenizer|'s [=tokenizer/input=] to |input|.
@@ -1144,21 +1144,21 @@ A [=tokenizer=] has an associated <dfn for=tokenizer>code point</dfn>, a Unicode
 </div>
 
 <div algorithm>
-  To <dfn>get the next code point</dfn> for a given [=tokenizer=] |tokenizer|:
+  To <dfn>get the next code point</dfn> given |tokenizer| (a [=tokenizer=]):
 
   1. Set |tokenizer|'s [=tokenizer/code point=] to the Unicode code point in |tokenizer|'s [=tokenizer/input=] at the position indicated by |tokenizer|'s [=tokenizer/next index=].
   1. Increment |tokenizer|'s [=tokenizer/next index=] by 1.
 </div>
 
 <div algorithm>
-  To <dfn>seek and get the next code point</dfn> for a given [=tokenizer=] |tokenizer| and number |index|:
+  To <dfn>seek and get the next code point</dfn> given |tokenizer| (a [=tokenizer=]) and |index| (a number):
 
   1. Set |tokenizer|'s [=tokenizer/next index=] to |index|.
   1. Run [=get the next code point=] given |tokenizer|.
 </div>
 
 <div algorithm>
-  To <dfn>add a token</dfn> for a given [=tokenizer=] |tokenizer|, [=token/type=] |type|, number |next position|, number |value position|, and number |value length|:
+  To <dfn>add a token</dfn> given |tokenizer| (a [=tokenizer=]), |type| (a string), |next position| (a number), |value position| (a number), and |value length| (a number):
 
   1. Let |token| be a new [=token=].
   1. Set |token|'s [=token/type=] to |type|.
@@ -1169,20 +1169,20 @@ A [=tokenizer=] has an associated <dfn for=tokenizer>code point</dfn>, a Unicode
 </div>
 
 <div algorithm>
-  To <dfn>add a token with default length</dfn> for a given [=tokenizer=] |tokenizer|, [=token/type=] |type|, number |next position|, and number |value position|:
+  To <dfn>add a token with default length</dfn> given |tokenizer| (a [=tokenizer=]), |type| (a string), |next position| (a number), and |value position| (a number):
 
   1. Let |computed length| be |next position| &minus; |value position|.
   1. Run [=add a token=] given |tokenizer|, |type|, |next position|, |value position|, and |computed length|.
 </div>
 
 <div algorithm>
-  To <dfn>add a token with default position and length</dfn> for a given [=tokenizer=] |tokenizer| and [=token/type=] |type|:
+  To <dfn>add a token with default position and length</dfn> given |tokenizer| (a [=tokenizer=]) and |type| (a string):
 
   1. Run [=add a token with default length=] given |tokenizer|, |type|, |tokenizer|'s [=tokenizer/next index=], and |tokenizer|'s [=tokenizer/index=].
 </div>
 
 <div algorithm>
-  To <dfn>process a tokenizing error</dfn> for a given [=tokenizer=] |tokenizer|, a number |next position|, and a number |value position|:
+  To <dfn>process a tokenizing error</dfn> given |tokenizer| (a [=tokenizer=]), |next position| (a number), and |value position| (a number):
 
   1. If |tokenizer|'s [=tokenizer/policy=] is "<a for="tokenize policy">`strict`</a>", then throw a {{TypeError}}.
   1. [=Assert=]: |tokenizer|'s [=tokenizer/policy=] is "<a for="tokenize policy">`lenient`</a>".
@@ -1190,7 +1190,7 @@ A [=tokenizer=] has an associated <dfn for=tokenizer>code point</dfn>, a Unicode
 </div>
 
 <div algorithm>
-  To perform <dfn>is a valid name code point</dfn> given a Unicode |code point| and a boolean |first|:
+  To perform <dfn>is a valid name code point</dfn> given |code point| (a Unicode code point) and |first| (a boolean):
 
   1. If |first| is true return the result of checking if |code point| is contained in the [=IdentifierStart=] set of code points.
   1. Otherwise return the result of checking if |code point| is contained in the [=IdentifierPart=] set of code points.
@@ -1269,7 +1269,7 @@ A [=pattern parser=] has an associated <dfn for="pattern parser">index</dfn>, a 
 A [=pattern parser=] has an associated <dfn for="pattern parser">next numeric name</dfn>, a number, initially 0.
 
 <div algorithm>
-To <dfn>parse a pattern string</dfn> given a [=/pattern string=] |input|, [=/options=] |options|, and [=/encoding callback=] |encoding callback|:
+To <dfn>parse a pattern string</dfn> given |input| (a [=/pattern string=]), |options| (an [=/options=]), and |encoding callback| (an [=/encoding callback=]):
 
   1. Let |parser| be a new [=pattern parser=] whose [=pattern parser/encoding callback=] is |encoding callback| and [=pattern parser/segment wildcard regexp=] is the result of running [=generate a segment wildcard regexp=] given |options|.
   1. Set |parser|'s [=pattern parser/token list=] to the result of running [=tokenize=] given |input| and "<a for="tokenize policy">`strict`</a>".
@@ -1346,7 +1346,7 @@ To <dfn>parse a pattern string</dfn> given a [=/pattern string=] |input|, [=/opt
 The <dfn>full wildcard regexp value</dfn> is the string "`.*`".
 
 <div algorithm>
-To <dfn>generate a segment wildcard regexp</dfn> given an [=/options=] |options|:
+To <dfn>generate a segment wildcard regexp</dfn> given |options| (an [=/options=]):
 
   1. Let |result| be "`[^`".
   1. Append the result of running [=escape a regexp string=] given |options|'s [=options/delimiter code point=] to the end of |result|.
@@ -1355,7 +1355,7 @@ To <dfn>generate a segment wildcard regexp</dfn> given an [=/options=] |options|
 </div>
 
 <div algorithm>
-To <dfn>try to consume a token</dfn> given a [=pattern parser=] |parser| and [=token/type=] |type|:
+To <dfn>try to consume a token</dfn> given |parser| (a [=pattern parser=]) and |type| (a string):
 
   1. [=Assert=]: |parser|'s [=pattern parser/index=] is less than |parser|'s [=pattern parser/token list=] [=list/size=].
   1. Let |next token| be |parser|'s [=pattern parser/token list=][|parser|'s [=pattern parser/index=]].
@@ -1365,7 +1365,7 @@ To <dfn>try to consume a token</dfn> given a [=pattern parser=] |parser| and [=t
 </div>
 
 <div algorithm>
-To <dfn>try to consume a modifier token</dfn> given a [=pattern parser=] |parser|:
+To <dfn>try to consume a modifier token</dfn> given |parser| (a [=pattern parser=]):
 
   1. Let |token| be the result of running [=try to consume a token=] given |parser| and "<a for=token/type>`other-modifier`</a>".
   1. If |token| is not null, then return |token|.
@@ -1374,7 +1374,7 @@ To <dfn>try to consume a modifier token</dfn> given a [=pattern parser=] |parser
 </div>
 
 <div algorithm>
-To <dfn>try to consume a regexp or wildcard token</dfn> given a [=pattern parser=] |parser| and [=token=] |name token|:
+To <dfn>try to consume a regexp or wildcard token</dfn> given |parser| (a [=pattern parser=]) and |name token| (a [=token=]):
 
   1. Let |token| be the result of running [=try to consume a token=] given |parser| and "<a for=token/type>`regexp`</a>".
   1. If |name token| is null and |token| is null, then set |token| to the result of running [=try to consume a token=] given |parser| and "<a for=token/type>`asterisk`</a>".
@@ -1382,7 +1382,7 @@ To <dfn>try to consume a regexp or wildcard token</dfn> given a [=pattern parser
 </div>
 
 <div algorithm>
-To <dfn>consume a required token</dfn> given a [=pattern parser=] |parser| and [=token/type=] |type|:
+To <dfn>consume a required token</dfn> given |parser| (a [=pattern parser=]) and |type| (a string):
 
   1. Let |result| be the result of running [=try to consume a token=] given |parser| and |type|.
   1. If |result| is null, then throw a {{TypeError}}.
@@ -1390,7 +1390,7 @@ To <dfn>consume a required token</dfn> given a [=pattern parser=] |parser| and [
 </div>
 
 <div algorithm>
-To <dfn>consume text</dfn> given a [=pattern parser=] |parser|:
+To <dfn>consume text</dfn> given |parser| (a [=pattern parser=]):
 
   1. Let |result| be the empty string.
   1. While true:
@@ -1402,7 +1402,7 @@ To <dfn>consume text</dfn> given a [=pattern parser=] |parser|:
 </div>
 
 <div algorithm>
-To <dfn>maybe add a part from the pending fixed value</dfn> given a [=pattern parser=] |parser|:
+To <dfn>maybe add a part from the pending fixed value</dfn> given |parser| (a [=pattern parser=]):
 
   1. If |parser|'s [=pattern parser/pending fixed value=] is the empty string, then return.
   1. Let |encoded value| be the result of running |parser|'s [=pattern parser/encoding callback=] given |parser|'s [=pattern parser/pending fixed value=].
@@ -1412,7 +1412,7 @@ To <dfn>maybe add a part from the pending fixed value</dfn> given a [=pattern pa
 </div>
 
 <div algorithm>
-To <dfn>add a part</dfn> given a [=pattern parser=] |parser|, a string |prefix|, a [=token=] |name token|, a [=token=] |regexp or wildcard token|, a string |suffix|, and a [=token=] |modifier token|:
+To <dfn>add a part</dfn> given |parser| (a [=pattern parser=]), |prefix| (a string), |name token| (a [=token=]), |regexp or wildcard token| (a [=token=]), |suffix| (a string), and |modifier token| (a [=token=]):
 
   1. Let |modifier| be "<a for=part/modifier>`none`</a>".
   1. If |modifier token| is not null:
@@ -1460,7 +1460,7 @@ To <dfn>add a part</dfn> given a [=pattern parser=] |parser|, a string |prefix|,
 </div>
 
 <div algorithm>
-To determine if a value <dfn>is a duplicate name</dfn> given a [=pattern parser=] |parser| and a string |name|:
+To determine if a value <dfn>is a duplicate name</dfn> given |parser| (a [=pattern parser=]) and |name| (a string):
 
   1. [=list/For each=] |part| of |parser|'s [=pattern parser/part list=]:
     1. If |part|'s [=part/name=] is |name|, then return true.
@@ -1470,7 +1470,7 @@ To determine if a value <dfn>is a duplicate name</dfn> given a [=pattern parser=
 <h3 id=converting-part-lists-to-regular-expressions>Converting part lists to regular expressions</h3>
 
 <div algorithm>
-To <dfn export>generate a regular expression and name list</dfn> from a given [=/part list=] |part list| and [=/options=] |options|:
+To <dfn export>generate a regular expression and name list</dfn> given |part list| (a [=/part list=]) and |options| (an [=/options=]):
 
   1. Let |result| be "`^`".
   1. Let |name list| be a new [=list=].
@@ -1550,7 +1550,7 @@ To <dfn export>generate a regular expression and name list</dfn> from a given [=
 </div>
 
 <div algorithm>
-To <dfn>escape a regexp string</dfn> given a string |input|:
+To <dfn>escape a regexp string</dfn> given |input| (a string):
 
   1. [=Assert=]: |input| is an [=ASCII string=].
   1. Let |result| be the empty string.
@@ -1584,7 +1584,7 @@ To <dfn>escape a regexp string</dfn> given a string |input|:
 <h3 id=converting-part-lists-to-pattern-strings>Converting part lists to pattern strings</h3>
 
 <div algorithm>
-To <dfn export>generate a [=/pattern string=]</dfn> from a given [=/part list=] |part list| and [=/options=] |options|:
+To <dfn export>generate a [=/pattern string=]</dfn> given |part list| (a [=/part list=]) and |options| (an [=/options=]):
 
   1. Let |result| be the empty string.
   1. Let |index list| be the result of [=list/getting the indices=] for |part list|.
@@ -1674,7 +1674,7 @@ To <dfn export>generate a [=/pattern string=]</dfn> from a given [=/part list=] 
 </div>
 
 <div algorithm>
-To <dfn>escape a pattern string</dfn> given a string |input|:
+To <dfn>escape a pattern string</dfn> given |input| (a string):
 
   1. [=Assert=]: |input| is an [=ASCII string=].
   1. Let |result| be the empty string.
@@ -1700,7 +1700,7 @@ To <dfn>escape a pattern string</dfn> given a string |input|:
 </div>
 
 <div algorithm>
-To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier|:
+To <dfn>convert a modifier to a string</dfn> given |modifier| (a string):
 
   1. If |modifier| is "<a for=part/modifier>`zero-or-more`</a>", then return "`*`".
   1. If |modifier| is "<a for=part/modifier>`optional`</a>", then return "`?`".
@@ -1713,7 +1713,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 <h3 id=canon-encoding-callbacks>Encoding callbacks</h3>
 
 <div algorithm>
-  To <dfn>canonicalize a protocol</dfn> given a string |value|:
+  To <dfn>canonicalize a protocol</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |parseResult| be the result of running the [=basic URL parser=] given |value| followed by "`://dummy.invalid/`".
@@ -1723,7 +1723,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a username</dfn> given a string |value|:
+  To <dfn>canonicalize a username</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1732,7 +1732,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a password</dfn> given a string |value|:
+  To <dfn>canonicalize a password</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1741,7 +1741,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a hostname</dfn> given a string |value|:
+  To <dfn>canonicalize a hostname</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1751,7 +1751,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize an IPv6 hostname</dfn> given a string |value|:
+  To <dfn>canonicalize an IPv6 hostname</dfn> given |value| (a string):
 
   1. Let |result| be the empty string.
   1. [=list/For each=] |code point| in |value| interpreted as a [=list=] of [=/code points=]:
@@ -1768,7 +1768,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a port</dfn> given a string |portValue| and optionally a string |protocolValue|:
+  To <dfn>canonicalize a port</dfn> given |portValue| (a string) and an optional |protocolValue| (a string):
 
   1. If |portValue| is the empty string, return |portValue|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1781,7 +1781,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a pathname</dfn> given a string |value|:
+  To <dfn>canonicalize a pathname</dfn> given |value| (a string):
 
   1. If |value| is the empty string, then return |value|.
   1. Let |leading slash| be true if the first [=/code point=] in |value| is U+002F (`/`) and otherwise false.
@@ -1800,7 +1800,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize an opaque pathname</dfn> given a string |value|:
+  To <dfn>canonicalize an opaque pathname</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1811,7 +1811,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a search</dfn> given a string |value|:
+  To <dfn>canonicalize a search</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1821,7 +1821,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>canonicalize a hash</dfn> given a string |value|:
+  To <dfn>canonicalize a hash</dfn> given |value| (a string):
 
   1. If |value| is the empty string, return |value|.
   1. Let |dummyURL| be the result of [=creating a dummy URL=].
@@ -1833,7 +1833,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 <h3 id=canon-processing-for-init>{{URLPatternInit}} processing</h3>
 
 <div algorithm>
-  To <dfn>process a URLPatternInit</dfn> given a {{URLPatternInit}} |init|, a string |type|, a string or null |protocol|, a string or null |username|, a string or null |password|, a string or null |hostname|, a string or null |port|, a string or null |pathname|, a string or null |search|, and a string or null |hash|:
+  To <dfn>process a URLPatternInit</dfn> given |init| (a {{URLPatternInit}}), |type| (a string), |protocol| (a string or null), |username| (a string or null), |password| (a string or null), |hostname| (a string or null), |port| (a string or null), |pathname| (a string or null), |search| (a string or null), and |hash| (a string or null):
 
   1. Let |result| be the result of creating a new {{URLPatternInit}}.
   1. If |protocol| is not null, [=map/set=] |result|["{{URLPatternInit/protocol}}"] to |protocol|.
@@ -1905,7 +1905,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>process a base URL string</dfn> given a string |input| and a string |type|:
+  To <dfn>process a base URL string</dfn> given |input| (a string) and |type| (a string):
 
   1. [=Assert=]: |input| is not null.
   1. If |type| is not "`pattern`" return |input|.
@@ -1913,7 +1913,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To run <dfn>is an absolute pathname</dfn> given a [=/pattern string=] |input| and a string |type|:
+  To run <dfn>is an absolute pathname</dfn> given |input| (a [=/pattern string=]) and |type| (a string):
 
   1. If |input| is the empty string, then return false.
   1. If |input|[0] is U+002F (`/`), then return true.
@@ -1925,7 +1925,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>process protocol for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process protocol for init</dfn> given |value| (a string) and |type| (a string):
 
   1. Let |strippedValue| be the given |value| with a single trailing U+003A (`:`) removed, if any.
   1. If |type| is "`pattern`" then return |strippedValue|.
@@ -1933,35 +1933,35 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>process username for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process username for init</dfn> given |value| (a string) and |type| (a string):
 
   1. If |type| is "`pattern`" then return |value|.
   1. Return the result of running [=canonicalize a username=] given |value|.
 </div>
 
 <div algorithm>
-  To <dfn>process password for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process password for init</dfn> given |value| (a string) and |type| (a string):
 
   1. If |type| is "`pattern`" then return |value|.
   1. Return the result of running [=canonicalize a password=] given |value|.
 </div>
 
 <div algorithm>
-  To <dfn>process hostname for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process hostname for init</dfn> given |value| (a string) and |type| (a string):
 
   1. If |type| is "`pattern`" then return |value|.
   1. Return the result of running [=canonicalize a hostname=] given |value|.
 </div>
 
 <div algorithm>
-  To <dfn>process port for init</dfn> given a string |portValue|, a string |protocolValue|, and a string |type|:
+  To <dfn>process port for init</dfn> given |portValue| (a string), |protocolValue| (a string), and |type| (a string):
 
   1. If |type| is "`pattern`" then return |portValue|.
   1. Return the result of running [=canonicalize a port=] given |portValue| and |protocolValue|.
 </div>
 
 <div algorithm>
-  To <dfn>process pathname for init</dfn> given a string |pathnameValue|, a string |protocolValue|, and a string |type|:
+  To <dfn>process pathname for init</dfn> given |pathnameValue| (a string), |protocolValue| (a string), and |type| (a string):
 
   1. If |type| is "`pattern`" then return |pathnameValue|.
   1. If |protocolValue| is a [=special scheme=] or the empty string, then return the result of running [=canonicalize a pathname=] given |pathnameValue|.
@@ -1970,7 +1970,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>process search for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process search for init</dfn> given |value| (a string) and |type| (a string):
 
   1. Let |strippedValue| be the given |value| with a single leading U+003F (`?`) removed, if any.
   1. If |type| is "`pattern`" then return |strippedValue|.
@@ -1978,7 +1978,7 @@ To <dfn>convert a modifier to a string</dfn> given a [=part/modifier=] |modifier
 </div>
 
 <div algorithm>
-  To <dfn>process hash for init</dfn> given a string |value| and a string |type|:
+  To <dfn>process hash for init</dfn> given |value| (a string) and |type| (a string):
 
   1. Let |strippedValue| be the given |value| with a single leading U+0023 (`#`) removed, if any.
   1. If |type| is "`pattern`" then return |strippedValue|.
@@ -2008,7 +2008,7 @@ JavaScript APIs should accept all of:
 To accomplish this, specifications should accept {{URLPatternCompatible}} as an argument to an [=operation=] or [=dictionary member=], and process it using the following algorithm, using the appropriate [=environment settings object=]'s [=environment settings object/API base URL=] or equivalent.
 
 <div algorithm>
-  To <dfn export>build a {{URLPattern}} object from a Web IDL value</dfn> {{URLPatternCompatible}} |input| given [=/URL=] |baseURL| and [=ECMAScript/realm=] |realm|, perform the following steps:
+  To <dfn export>build a {{URLPattern}} object from a Web IDL value</dfn> |input| (a {{URLPatternCompatible}}) given |baseURL| (a [=/URL=]) and |realm| (a [=ECMAScript/realm=]):
 
   1. If the [=specific type=] of |input| is {{URLPattern}}:
     1. Return |input|.
@@ -2019,7 +2019,7 @@ To accomplish this, specifications should accept {{URLPatternCompatible}} as an 
 </div>
 
 <div algorithm>
-  To <dfn export>build a [=URL pattern=] from a Web IDL value</dfn> {{URLPatternCompatible}} |input| given [=/URL=] |baseURL|, perform the following steps:
+  To <dfn export>build a [=URL pattern=] from a Web IDL value</dfn> |input| (a {{URLPatternCompatible}}) given |baseURL| (a [=/URL=]):
 
   1. If the [=specific type=] of |input| is {{URLPattern}}:
     1. Return |input|'s [=URLPattern/associated URL pattern=].
@@ -2043,7 +2043,7 @@ JSON data formats which include URL patterns should mirror the behavior of <a hr
 If a specification has an Infra value (e.g., after using [=parse a JSON string to an Infra value=]), use the following algorithm, using the appropriate base URL (by default, the URL of the JSON resource). [[INFRA]]
 
 <div algorithm>
-  To <dfn export>build a [=URL pattern=] from an Infra value</dfn> |rawPattern| given [=/URL=] |baseURL|, perform the following steps.
+  To <dfn export>build a [=URL pattern=] from an Infra value</dfn> |rawPattern| given |baseURL| (a [=/URL=]):
 
   1. Let |serializedBaseURL| be the [=URL serializer|serialization=] of |baseURL|.
   1. If |rawPattern| is a [=/string=], then:
@@ -2079,7 +2079,7 @@ HTTP headers which include URL patterns should accept a string in the [[#constru
 Specifications for HTTP headers should operate on [=URL patterns=] (e.g., using the [=URL pattern/match=] algorithm) rather than {{URLPattern}} objects (which imply the existence of a JavaScript [=ECMAScript/realm=]).
 
 <div algorithm>
-  To <dfn export>build a [=URL pattern=] from an HTTP structured field value</dfn> |rawPattern| given [=/URL=] |baseURL|:
+  To <dfn export>build a [=URL pattern=] from an HTTP structured field value</dfn> |rawPattern| given |baseURL| (a [=/URL=]):
 
   1. Let |serializedBaseURL| be the [=URL serializer|serialization=] of |baseURL|.
   1. [=Assert=]: |rawPattern| is a [=structured header/string=].
