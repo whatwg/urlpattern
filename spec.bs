@@ -2025,10 +2025,10 @@ To accomplish this, specifications should accept {{URLPatternCompatible}} as an 
   1. Otherwise, if the [=specific type=] of |input| is {{URLPatternInit}}:
     1. Let |init| be a [=map/clone=] of |input|.
     1. If |init|["{{URLPatternInit/baseURL}}"] does not [=map/exist=], set it to the [=URL serializer|serialization=] of |baseURL|.
-    1. Return the result of [=creating=] a URL pattern given |init|, null, and an empty [=map=].
+    1. Return the result of [=creating=] a URL pattern given |init|, null, and «[ "{{URLPatternOptions/ignoreCase}}" → false ]».
   1. Otherwise:
     1. [=Assert=]: The [=specific type=] of |input| is {{USVString}}.
-    1. Return the result of [=creating=] a URL pattern given |input|, the [=URL serializer|serialization=] of |baseURL|, and an empty [=map=].
+    1. Return the result of [=creating=] a URL pattern given |input|, the [=URL serializer|serialization=] of |baseURL|, and «[ "{{URLPatternOptions/ignoreCase}}" → false ]».
 </div>
 
 This allows authors to concisely specify most patterns, and use the <a constructor for="URLPattern" lt="URLPattern(input, options)">constructor</a> to access uncommon options if necessary. The implicit use of the base URL is similar to, and consistent with, <cite>HTML</cite>'s [=parse a URL=] algorithm. [[HTML]]
@@ -2047,9 +2047,9 @@ If a specification has an Infra value (e.g., after using [=parse a JSON string t
   1. Let |serializedBaseURL| be the [=URL serializer|serialization=] of |baseURL|.
   1. If |rawPattern| is a [=/string=], then:
     1. Let |input| be |rawPattern| [=string/convert|converted=] to a [=scalar value string=].
-    1. Return the result of [=creating=] a URL pattern given |input|, |serializedBaseURL|, and an empty [=map=].
+    1. Return the result of [=creating=] a URL pattern given |input|, |serializedBaseURL|, and «[ "{{URLPatternOptions/ignoreCase}}" → false ]».
 
-        <div class="note">It might become necessary in the future to plumb non-empty options here.</div>
+        <div class="note">It might become necessary in the future to plumb non-default options here.</div>
 
   1. Otherwise, if |rawPattern| is a [=map=], then:
     1. Let |init| be «[ "{{URLPatternInit/baseURL}}" → |serializedBaseURL| ]», representing a dictionary of type {{URLPatternInit}}.
@@ -2059,9 +2059,9 @@ If a specification has an Infra value (e.g., after using [=parse a JSON string t
         <div class="note">This will need to be updated if {{URLPatternInit}} gains members of other types.</div>
         <div class="note">A future version of this specification might also have a less strict mode, if that proves useful to other specifications.</div>
       1. Set |init|[|key|] to |value| [=string/convert|converted=] to a [=scalar value string=].
-    1. Return the result of [=creating=] a URL pattern given |init|, null, and an empty [=map=].
+    1. Return the result of [=creating=] a URL pattern given |init|, null, and «[ "{{URLPatternOptions/ignoreCase}}" → false ]».
 
-        <div class="note">It might become necessary in the future to plumb non-empty options here.</div>
+        <div class="note">It might become necessary in the future to plumb non-default options here.</div>
 
   1. Otherwise, return null.
 
@@ -2082,7 +2082,7 @@ Specifications for HTTP headers should operate on [=URL patterns=] (e.g., using 
 
   1. Let |serializedBaseURL| be the [=URL serializer|serialization=] of |baseURL|.
   1. [=Assert=]: |rawPattern| is a [=structured header/string=].
-  1. Return the result of [=creating=] a URL pattern given |rawPattern|, |serializedBaseURL|, and an empty [=map=].
+  1. Return the result of [=creating=] a URL pattern given |rawPattern|, |serializedBaseURL|, and «[ "{{URLPatternOptions/ignoreCase}}" → false ]».
 </div>
 
 <div class="note">Specifications might consider accepting only patterns which do not [=URL pattern/has regexp groups|have regexp groups=] if evaluating the pattern, since the performance of such patterns might be more reliable, and might not require a [[ECMA-262]] regular expression implementation, which might have security, code size, or other implications for implementations. On the other hand, JavaScript APIs run in environments where such an implementation is readily available.</div>
