@@ -1373,7 +1373,7 @@ To <dfn>try to consume a modifier token</dfn> given |parser| (a [=pattern parser
 </div>
 
 <div algorithm>
-To <dfn>try to consume a regexp or wildcard token</dfn> given |parser| (a [=pattern parser=]) and |name token| (a [=token=]):
+To <dfn>try to consume a regexp or wildcard token</dfn> given |parser| (a [=pattern parser=]) and |name token| (a [=token=] or null):
 
   1. Let |token| be the result of running [=try to consume a token=] given |parser| and "<a for=token/type>`regexp`</a>".
   1. If |name token| is null and |token| is null, then set |token| to the result of running [=try to consume a token=] given |parser| and "<a for=token/type>`asterisk`</a>".
@@ -1411,7 +1411,7 @@ To <dfn>maybe add a part from the pending fixed value</dfn> given |parser| (a [=
 </div>
 
 <div algorithm>
-To <dfn>add a part</dfn> given |parser| (a [=pattern parser=]), |prefix| (a string), |name token| (a [=token=]), |regexp or wildcard token| (a [=token=]), |suffix| (a string), and |modifier token| (a [=token=]):
+To <dfn>add a part</dfn> given |parser| (a [=pattern parser=]), |prefix| (a string), |name token| (a [=token=] or null), |regexp or wildcard token| (a [=token=] or null), |suffix| (a string), and |modifier token| (a [=token=] or null):
 
   1. Let |modifier| be "<a for=part/modifier>`none`</a>".
   1. If |modifier token| is not null:
