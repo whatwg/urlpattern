@@ -283,21 +283,21 @@ Each {{URLPattern}} has an <dfn for="URLPattern">associated URL pattern</dfn>, a
   <dd>
     Tests if |urlPattern| matches the given arguments.  |url| is a URL string.  If |baseURL| is provided, then |url| can be relative.
 
-    If |urlPattern| matches the |input| on a component-by-component basis then true is returned.  Otherwise, false is returned.
+    If |urlPattern| matches the |url| on a component-by-component basis then true is returned.  Otherwise, false is returned.
   </dd>
 
   <dt><code>|result| = |urlPattern|.{{URLPattern/exec(input, baseURL)|exec}}(|input|)</code></dt>
   <dd>
     Executes the |urlPattern| against the given arguments.  The |input| is an object containing strings representing each URL component; e.g. hostname, pathname, etc.  Missing components are treated as empty strings.  In addition, |input| can contain a baseURL property that provides values for any missing components.
 
-    If |urlPattern| matches the |input| on a component-by-component basis then an object is returned containing the results.  Matched group values are contained in per-component group objects within the |result| object; e.g. `matches.pathname.groups.id`.  If |urlPattern| does not match the |input|, then |result| is null.
+    If |urlPattern| matches the |input| on a component-by-component basis then an object is returned containing the results.  Matched group values are contained in per-component group objects within the |result| object; e.g. `result.pathname.groups.id`.  If |urlPattern| does not match the |input|, then |result| is null.
   </dd>
 
   <dt><code>|result| = |urlPattern|.{{URLPattern/exec(input, baseURL)|exec}}(|url|, |baseURL|)</code></dt>
   <dd>
-    Executes the |urlPattern| against the given arguments.  |url| is a URL string.  If |baseURL| is provided, then |input| can be relative.
+    Executes the |urlPattern| against the given arguments.  |url| is a URL string.  If |baseURL| is provided, then |url| can be relative.
 
-    If |urlPattern| matches the |input| on a component-by-component basis then an object is returned containing the results.  Matched group values are contained in per-component group objects within the |result| object; e.g. `matches.pathname.groups.id`.  If |urlPattern| does not match the |input|, then |result| is null.
+    If |urlPattern| matches the |url| on a component-by-component basis then an object is returned containing the results.  Matched group values are contained in per-component group objects within the |result| object; e.g. `result.pathname.groups.id`.  If |urlPattern| does not match the |url|, then |result| is null.
   </dd>
 
   <dt><code>|urlPattern|.{{URLPattern/protocol}}</code></dt>
