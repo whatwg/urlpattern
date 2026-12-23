@@ -1846,7 +1846,7 @@ To <dfn>convert a modifier to a string</dfn> given |modifier| (a string):
   1. Let |baseURL| be null.
   1. If |init|["{{URLPatternInit/baseURL}}"] [=map/exists=]:
     <div class="note">
-      The base URL can be used to supply additional context, but for each component, if |init| includes a component which is at least as specific as one in the base URL, none is inherited.
+      A component is not inherited from the base URL if |init| specifies that component or a less specific component in the same list below.
 
       A component is more specific if it appears later in one of the following two lists (which are very similar to the order they appear in the URL syntax):
 
