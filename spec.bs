@@ -1255,7 +1255,7 @@ A <dfn>pattern parser</dfn> is a [=struct=].
 
 A [=pattern parser=] has an associated <dfn for="pattern parser">token list</dfn>, a [=/token list=], initially an empty [=list=].
 
-A [=pattern parser=] has an associated <dfn for="pattern parser">encoding callback</dfn>, a [=/encoding callback=], that must be set upon creation.
+A [=pattern parser=] has an associated <dfn for="pattern parser">encoding callback</dfn>, an [=/encoding callback=], that must be set upon creation.
 
 A [=pattern parser=] has an associated <dfn for="pattern parser">segment wildcard regexp</dfn>, a string, that must be set upon creation.
 
